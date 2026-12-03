@@ -80,7 +80,8 @@
 
 
             <!-- Formulaire d'ajout d'une plante -->
-            <div id="popupPlante" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4">
+            <div id="popup_ajouter_plante"
+                class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4">
                 <form id="formulairePlante" novalidate
                     class="bg-white p-6 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
                     <h2 class="text-2xl font-bold text-green-950 mb-5">
@@ -153,7 +154,68 @@
                 </form>
             </div>
 
+            <div id="popup_modifier_plante"
+                class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4">
+                <form id="formulaire_plante_modifier" novalidate
+                    class="bg-white p-6 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+                    <h2 class="text-2xl font-bold text-green-950 mb-5">
+                        Ajouter une plante 🌱
+                    </h2>
 
+
+                    <label for="editNomPlante">Nom de la plante</label>
+                    <input type="text" id="editNomPlante" name="name" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurFormulaire" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editNomScientifique">Nom scientifique</label>
+                    <input type="text" id="editNomScientifique" name="scientificName" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurScientifique" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editCategoriePlante">Catégorie</label>
+                    <input type="text" id="editCategoriePlante" name="category" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurCategorie" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editExpositionPlante">Exposition</label>
+                    <input type="text" id="editExpositionPlante" name="exposition" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurExposition" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editArrosagePlante">Arrosage</label>
+                    <input type="text" id="editArrosagePlante" name="watering" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurArrosage" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editQuantitePlante">Quantité</label>
+                    <input type="number" id="editQuantitePlante" name="quantity" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurQuantite" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editPrixPlante">Prix (DH)</label>
+                    <input type="number" id="editPrixPlante" name="price" min="1" required
+                        class="w-full border rounded-lg p-2 mb-3">
+                    <p id="editErreurPrix" class="text-red-900 mb-3" aria-live="polite"></p>
+
+                    <label for="editImagePlante">URL de l'image</label>
+                    <input type="text" id="editImagePlante" name="image" required
+                        class="w-full border rounded-lg p-2 mb-5">
+                    <p id="editErreurUrl" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+                    <div class="flex gap-3">
+                        <button type="submit" id="modifier_plant" class="bg-green-700 text-white p-3 rounded-xl flex-1">
+                            Modifier
+                        </button>
+
+                        <button type="button" id="fermer_modifier_popup" class="bg-gray-200 p-3 rounded-xl flex-1">
+                            Annuler
+                        </button>
+                    </div>
+
+                </form>
+            </div>
 
             <div>
                 <img src="images/FloraDesk Smart Nursery Greenhouse.png" alt="bienvenue sur FloraDesk"

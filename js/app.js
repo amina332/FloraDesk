@@ -4,8 +4,34 @@ let quantiteTotale = 0
 
 let valeurTotale = 0
 
+let idPlanteAModifier = null;
 
+const editNomPlante = document.getElementById("editNomPlante");
+const editNomScientifique = document.getElementById("editNomScientifique");
+const editCategoriePlante = document.getElementById("editCategoriePlante");
+const editExpositionPlante = document.getElementById("editExpositionPlante");
+const editArrosagePlante = document.getElementById("editArrosagePlante");
+const editQuantitePlante = document.getElementById("editQuantitePlante");
+const editPrixPlante = document.getElementById("editPrixPlante");
+const editImagePlante = document.getElementById("editImagePlante");
 
+const editErreurFormulaire = document.getElementById("editErreurFormulaire");
+const editErreurScientifique = document.getElementById("editErreurScientifique");
+const editErreurCategorie = document.getElementById("editErreurCategorie");
+const editErreurExposition = document.getElementById("editErreurExposition");
+const editErreurArrosage = document.getElementById("editErreurArrosage");
+const editErreurQuantite = document.getElementById("editErreurQuantite");
+const editErreurPrix = document.getElementById("editErreurPrix");
+const editErreurUrl = document.getElementById("editErreurUrl");
+
+const formulaire_plante_modifier = document.getElementById("formulaire_plante_modifier");
+const fermer_modifier_popup = document.getElementById("fermer_modifier_popup");
+const modifierPlant = document.getElementById("modifier_plant");
+
+fermer_modifier_popup.addEventListener("click", function () {
+    popup_modifier_plante.classList.remove("flex")
+    popup_modifier_plante.classList.add("hidden")
+})
 
 function afficherLesPlantes() {
     listeDesPlantes.innerHTML = ""
@@ -36,38 +62,32 @@ function afficherLesPlantes() {
         quantite.textContent = "Quantite :" + plantes[i].quantity
         quantite.className = "text-sm text-gray-500"
 
-
-
-
         let boutonModifier = document.createElement("button")
-        boutonModifier.textContent = "✏️ Modifier"
+        boutonModifier.textContent = "Modifier"
         boutonModifier.className = "w-full bg-green-800 text-white rounded-full py-2 mt-3 hover:bg-green-900"
+
         boutonModifier.addEventListener("click", function () {
 
             let planteModifier = plantes.find(function (plante) {             /*find cherche dans le tableau plantes la plante qui possède le même identifiant que la plante de la carte. */
                 return plante.id === plantes[i].id
             })
+
             idPlanteAModifier = planteModifier.id
 
             /*Remplir les champs avec les anciennes informations*/
-            nomPlante.value = planteModifier.name
-            nomScientifique.value = planteModifier.scientificName
-            categoriePlante.value = planteModifier.category
-            expositionPlante.value = planteModifier.exposition
-            arrosagePlante.value = planteModifier.watering
-            quantitePlante.value = planteModifier.quantity
-            prixPlante.value = planteModifier.price
-            imagePlante.value = planteModifier.image
+            editNomPlante.value = planteModifier.name;
+            editNomScientifique.value = planteModifier.scientificName;
+            editCategoriePlante.value = planteModifier.category;
+            editExpositionPlante.value = planteModifier.exposition;
+            editArrosagePlante.value = planteModifier.watering;
+            editQuantitePlante.value = planteModifier.quantity;
+            editPrixPlante.value = planteModifier.price;
+            editImagePlante.value = planteModifier.image;
 
             /*Ouvrir le formulaire*/
-            popupPlante.classList.remove("hidden")
-            popupPlante.classList.add("flex")
-
-
+            popup_modifier_plante.classList.remove("hidden")
+            popup_modifier_plante.classList.add("flex")
         })
-
-
-
 
         let boutonSupprimer = document.createElement("button")
         boutonSupprimer.textContent = "🗑️ Supprimer"
@@ -96,7 +116,6 @@ function afficherLesPlantes() {
 
         })
 
-
         /*ajouter les elemnts dans la carte */
         carte.appendChild(image)
         carte.appendChild(nom)
@@ -110,6 +129,37 @@ function afficherLesPlantes() {
     }
 }
 
+formulaire_plante_modifier.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Chercher la plante à modifier
+    let planteModifier = plantes.find(function (plante) {
+        return plante.id === idPlanteAModifier;
+    });
+
+    // Modifier ses informations
+    planteModifier.name = editNomPlante.value;
+    planteModifier.scientificName = editNomScientifique.value;
+    planteModifier.category = editCategoriePlante.value;
+    planteModifier.exposition = editExpositionPlante.value;
+    planteModifier.watering = editArrosagePlante.value;
+    planteModifier.quantity = Number(editQuantitePlante.value);
+    planteModifier.price = Number(editPrixPlante.value);
+    planteModifier.image = editImagePlante.value;
+
+    // Actualiser les cartes
+    afficherLesPlantes();
+
+    // Fermer le popup
+    popup_modifier_plante.classList.remove("flex");
+    popup_modifier_plante.classList.add("hidden");
+
+    // Vider le formulaire
+    formulaire_plante_modifier.reset();
+
+    console.log(plantes);
+});
 
 
 async function chargerPlantes() {
@@ -138,10 +188,6 @@ async function chargerPlantes() {
 
 }
 
-
-
-
-
 const recherche_ville = document.getElementById("rechercheVille")
 const recherchePlante = document.getElementById("recherchePlante")
 const ouvrirPopup = document.getElementById("ouvrirPopup")
@@ -158,10 +204,6 @@ const erreurquantite = document.getElementById("erreurquantite")
 const erreurPrix = document.getElementById("erreurPrix")
 const erreurUrl = document.getElementById("erreurUrl")
 
-
-
-
-
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
 const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
@@ -169,15 +211,10 @@ const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
 const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
 const regexUrl = /^https?:\/\/.+/
 
-
-
-
 chargerPlantes()
 
-
-
-
-const popupPlante = document.getElementById("popupPlante")
+const popup_ajouter_plante = document.getElementById("popup_ajouter_plante")
+const popup_modifier_plante = document.getElementById("popup_modifier_plante")
 const formulairePlante = document.getElementById("formulairePlante")
 const nomPlante = document.getElementById("nomPlante")
 const nomScientifique = document.getElementById("nomScientifique")
@@ -188,8 +225,6 @@ const quantitePlante = document.getElementById("quantitePlante")
 const prixPlante = document.getElementById("prixPlante")
 const imagePlante = document.getElementById("imagePlante")
 const fermerPopup = document.getElementById("fermerPopup")
-let idPlanteAModifier = null
-
 
 formulairePlante.addEventListener("submit", function (event) {
     event.preventDefault()
@@ -205,9 +240,7 @@ formulairePlante.addEventListener("submit", function (event) {
         erreurFormulaire.textContent = ""
     }
 
-
     /*effacer message d erreur */
-
 
     if (!regexScientifique.test(nomScientifique.value)) {
         erreurScientifique.textContent = "le nom Scientifique est inccorecte"
@@ -216,18 +249,12 @@ formulairePlante.addEventListener("submit", function (event) {
         erreurScientifique.textContent = ""
     }
 
-
-
-
     if (!regexCategorie.test(categoriePlante.value)) {
         erreurCategorie.textContent = "la categorie de la plante est inccorecte"
         formulaireValide = false
     } else {
         erreurCategorie.textContent = ""
     }
-
-
-
 
     if (!regexExposition.test(expositionPlante.value)) {
         erreurExposition.textContent = "l'exposition de la plante est inccorecte"
@@ -236,18 +263,12 @@ formulairePlante.addEventListener("submit", function (event) {
         erreurExposition.textContent = ""
     }
 
-
-
     if (!regexArrosage.test(arrosagePlante.value)) {
         erreurArrosage.textContent = "l' arrosage de la plante est inccorecte"
         formulaireValide = false
     } else {
         erreurArrosage.textContent = ""
     }
-
-
-
-
 
     if (quantitePlante.value <= 0 || quantitePlante.value === "") {
         erreurquantite.textContent = "La quantité doit être supérieure à 0."
@@ -257,10 +278,6 @@ formulairePlante.addEventListener("submit", function (event) {
         erreurquantite.textContent = ""
     }
 
-
-
-
-
     if (prixPlante.value <= 0 || prixPlante.value === "") {
         erreurPrix.textContent = "Le prix doit être supérieur à 0."
 
@@ -269,9 +286,6 @@ formulairePlante.addEventListener("submit", function (event) {
     } else {
         erreurPrix.textContent = ""
     }
-
-
-
 
     if (!regexUrl.test(imagePlante.value)) {
         erreurUrl.textContent = "Veuillez entrer une URL valide."
@@ -283,26 +297,6 @@ formulairePlante.addEventListener("submit", function (event) {
     if (formulaireValide === false) {
         return
     }
-
-    if (idPlanteAModifier !== null) {
-
-        let planteAModifier = plantes.find(function (plante) {        /*trouver la plante modifier */
-            return plante.id === idPlanteAModifier
-        })
-
-        planteAModifier.name = nomPlante.value
-        planteAModifier.scientificName = nomScientifique.value
-        planteAModifier.category = categoriePlante.value
-        planteAModifier.exposition = expositionPlante.value
-        planteAModifier.watering = arrosagePlante.value
-        planteAModifier.quantity = Number(quantitePlante.value)
-        planteAModifier.price = Number(prixPlante.value)
-        planteAModifier.image = imagePlante.value
-
-    } else {
-        plantes.push(nouvellePlante)
-    }
-
 
     let nouvelId = "plt-" + Date.now()   /*id de nvl plante */
     let nouvellePlante = {
@@ -317,19 +311,41 @@ formulairePlante.addEventListener("submit", function (event) {
         image: imagePlante.value               /*recuperer l image */
     }
 
+    // if (idPlanteAModifier !== null) {
+
+    //     let planteAModifier = plantes.find(function (plante) {        /*trouver la plante modifier */
+    //         return plante.id === idPlanteAModifier
+    //     })
+
+    //     planteAModifier.name = nomPlante.value
+    //     planteAModifier.scientificName = nomScientifique.value
+    //     planteAModifier.category = categoriePlante.value
+    //     planteAModifier.exposition = expositionPlante.value
+    //     planteAModifier.watering = arrosagePlante.value
+    //     planteAModifier.quantity = Number(quantitePlante.value)
+    //     planteAModifier.price = Number(prixPlante.value)
+    //     planteAModifier.image = imagePlante.value
+
+    // } else {
+    //     plantes.push(nouvellePlante)
+    // }
+
     plantes.push(nouvellePlante)     /*ajouter ma nvl plante a la fin de tabl des plantes */
     console.log(nouvellePlante)
     afficherLesPlantes()
     formulairePlante.reset() /*vider le formulaire */
+
+    popup_ajouter_plante.classList.remove("flex")
+    popup_ajouter_plante.classList.add("hidden")
 })
 
 
 ouvrirPopup.addEventListener("click", function () {
-    popupPlante.classList.remove("hidden")
-    popupPlante.classList.add("flex")
+    popup_ajouter_plante.classList.remove("hidden")
+    popup_ajouter_plante.classList.add("flex")
 })
 
 fermerPopup.addEventListener("click", function () {
-    popupPlante.classList.add("hidden")
-    popupPlante.classList.remove("flex")
+    popup_ajouter_plante.classList.remove("flex")
+    popup_ajouter_plante.classList.add("hidden")
 })
