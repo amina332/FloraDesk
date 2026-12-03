@@ -45,9 +45,24 @@ function afficherLesPlantes() {
         boutonModifier.addEventListener("click" , function(){
 
             let planteModifier = plantes.find(function(plante) {             /*find cherche dans le tableau plantes la plante qui possède le même identifiant que la plante de la carte. */
-                return plante.id === plante[i].id                
+                return plante.id === plantes[i].id                
             })
-            console.log(planteModifier);
+            idPlanteAModifier = planteModifier.id
+
+    /*Remplir les champs avec les anciennes informations*/ 
+            nomPlante.value = planteModifier.name
+            nomScientifique.value = planteModifier.scientificName
+            categoriePlante.value = planteModifier.category
+            expositionPlante.value = planteModifier.exposition
+            arrosagePlante.value = planteModifier.watering
+            quantitePlante.value = planteModifier.quantity
+            prixPlante.value = planteModifier.price
+            imagePlante.value = planteModifier.image
+
+            /*Ouvrir le formulaire*/
+            popupPlante.classList.remove("hidden")
+            popupPlante.classList.add("flex")
+
             
         })
 
@@ -57,7 +72,9 @@ function afficherLesPlantes() {
         let boutonSupprimer = document.createElement("button")
         boutonSupprimer.textContent = "🗑️ Supprimer"
         boutonSupprimer.className = "w-full bg-red-700 text-white rounded-full py-2 mt-3 hover:bg-red-600"
+        
         boutonSupprimer.addEventListener("click" , function() {
+
             plantes = plantes.filter(function(plante){
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
@@ -110,6 +127,8 @@ async function chargerPlantes() {
 
         
      }
+     Quantitetotale.textContent =  quantiteTotale
+     valeurtotale.textContent = valeurTotale + "DH"
 
      console.log(plantes);
     }catch (erreur){
