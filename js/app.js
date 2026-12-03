@@ -57,6 +57,27 @@ function afficherLesPlantes() {
         let boutonSupprimer = document.createElement("button")
         boutonSupprimer.textContent = "🗑️ Supprimer"
         boutonSupprimer.className = "w-full bg-red-700 text-white rounded-full py-2 mt-3 hover:bg-red-600"
+        boutonSupprimer.addEventListener("click" , function() {
+            plantes = plantes.filter(function(plante){
+                return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
+            })
+            afficherLesPlantes()
+            nombreReferences.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
+
+
+            quantiteTotale = 0
+            valeurTotale = 0 
+            for (let j = 0; j < plantes.length; j++) {
+                quantiteTotale = quantiteTotale + plantes[j].quantity
+                valeurTotale = valeurTotale + (plantes[j].quantity * plantes[j].price)
+                
+            }
+
+            Quantitetotale.textContent = quantiteTotale
+            valeurtotale.textContent = valeurTotale + " DH"
+            console.log(plantes);
+            
+        })
 
 
         /*ajouter les elemnts dans la carte */  
@@ -244,7 +265,7 @@ formulairePlante.addEventListener("submit" , function (event) {
     }
       
     
-    let nouvelId = "plt-" + Date.now()
+    let nouvelId = "plt-" + Date.now()   /*id de nvl plante */
     let nouvellePlante = {
         id: nouvelId,
         name: nomPlante.value,
@@ -254,10 +275,11 @@ formulairePlante.addEventListener("submit" , function (event) {
         watering: arrosagePlante.value,
         quantity: Number(quantitePlante.value),
         price: Number(prixPlante.value),
-        image: imagePlante.value
+        image: imagePlante.value               /*recuperer l image */
     }
 
     plantes.push(nouvellePlante)     /*ajouter ma nvl plante a la fin de tabl des plantes */
+    console.log(nouvellePlante)
     afficherLesPlantes()
     formulairePlante.reset() /*vider le formulaire */
 })
