@@ -220,6 +220,9 @@
   .m-2\.5 {
     margin: calc(var(--spacing) * 2.5);
   }
+  .mx-auto {
+    margin-inline: auto;
+  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
@@ -292,8 +295,14 @@
   .max-w-2xl {
     max-width: var(--container-2xl);
   }
+  .max-w-48 {
+    max-width: calc(var(--spacing) * 48);
+  }
   .max-w-lg {
     max-width: var(--container-lg);
+  }
+  .min-w-0 {
+    min-width: 0px;
   }
   .flex-1 {
     flex: 1;
@@ -309,6 +318,9 @@
   }
   .flex-col {
     flex-direction: column;
+  }
+  .flex-row {
+    flex-direction: row;
   }
   .flex-wrap {
     flex-wrap: wrap;
@@ -348,6 +360,11 @@
   }
   .gap-6 {
     gap: calc(var(--spacing) * 6);
+  }
+  :where(.space-y-0 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: 0;
+    margin-block-end: 0;
   }
   :where(.space-y-4 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -595,9 +612,29 @@
     --tw-scale-z: 95%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
   }
+  @media (width >= 40rem) {
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+  }
   @media (width >= 48rem) {
+    .md\:fixed {
+      position: fixed;
+    }
+    .md\:top-0 {
+      top: 0px;
+    }
+    .md\:left-0 {
+      left: 0px;
+    }
+    .md\:mx-0 {
+      margin-inline: 0px;
+    }
     .md\:ml-64 {
       margin-left: calc(var(--spacing) * 64);
+    }
+    .md\:h-screen {
+      height: 100vh;
     }
     .md\:w-64 {
       width: calc(var(--spacing) * 64);
@@ -605,8 +642,19 @@
     .md\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .md\:flex-col {
+      flex-direction: column;
+    }
     .md\:flex-row {
       flex-direction: row;
+    }
+    .md\:gap-0 {
+      gap: 0px;
+    }
+    :where(.md\:space-y-4 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
     }
   }
   @media (width >= 64rem) {
