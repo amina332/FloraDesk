@@ -138,6 +138,74 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
         return plante.id === idPlanteAModifier;
     });
 
+    if (!regexNom.test(editNomPlante.value)) {
+        editErreurFormulaire.textContent = "Le nom doit contenir uniquement des lettres";
+        formulaireValide = false;
+    } else {
+        editErreurFormulaire.textContent = "";
+    }
+
+    /* Validation du nom scientifique */
+    if (!regexScientifique.test(editNomScientifique.value)) {
+        editErreurScientifique.textContent = "Le nom scientifique est incorrect";
+        formulaireValide = false;
+    } else {
+        editErreurScientifique.textContent = "";
+    }
+
+    /* Validation de la catégorie */
+    if (!regexCategorie.test(editCategoriePlante.value)) {
+        editErreurCategorie.textContent = "La catégorie de la plante est incorrecte";
+        formulaireValide = false;
+    } else {
+        editErreurCategorie.textContent = "";
+    }
+
+    /* Validation de l'exposition */
+    if (!regexExposition.test(editExpositionPlante.value)) {
+        editErreurExposition.textContent = "L'exposition de la plante est incorrecte";
+        formulaireValide = false;
+    } else {
+        editErreurExposition.textContent = "";
+    }
+
+    /* Validation de l'arrosage */
+    if (!regexArrosage.test(editArrosagePlante.value)) {
+        editErreurArrosage.textContent = "L'arrosage de la plante est incorrect";
+        formulaireValide = false;
+    } else {
+        editErreurArrosage.textContent = "";
+    }
+
+    /* Validation de la quantité */
+    if (editQuantitePlante.value <= 0 || editQuantitePlante.value === "") {
+        editErreurQuantite.textContent = "La quantité doit être supérieure à 0.";
+        formulaireValide = false;
+    } else {
+        editErreurQuantite.textContent = "";
+    }
+
+    /* Validation du prix */
+    if (editPrixPlante.value <= 0 || editPrixPlante.value === "") {
+        editErreurPrix.textContent = "Le prix doit être supérieur à 0.";
+        formulaireValide = false;
+    } else {
+        editErreurPrix.textContent = "";
+    }
+
+    /* Validation de l'image */
+    if (!regexUrl.test(editImagePlante.value)) {
+        editErreurUrl.textContent = "Veuillez entrer une URL valide.";
+        formulaireValide = false;
+    } else {
+        editErreurUrl.textContent = "";
+    }
+
+    /* Vérifier si le formulaire est valide */
+    if (formulaireValide === false) {
+        return;
+    }
+
     // Modifier ses informations
     planteModifier.name = editNomPlante.value;
     planteModifier.scientificName = editNomScientifique.value;
