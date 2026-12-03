@@ -39,7 +39,7 @@ function afficherLesPlantes() {
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
 
-        carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden"
+        carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden p-2.5"
 
         let image = document.createElement("img")  /*creer et configurer l image */
         image.src = plantes[i].image
@@ -64,7 +64,10 @@ function afficherLesPlantes() {
 
         let boutonModifier = document.createElement("button")
         boutonModifier.textContent = "Modifier"
-        boutonModifier.className = "w-full bg-green-800 text-white rounded-full py-2 mt-3 hover:bg-green-900"
+        boutonModifier.className = "w-full bg-green-700 text-white rounded-lg py-2 mt-3 hover:bg-green-800"
+
+        let button_cart_container = document.createElement("div")
+        button_cart_container.className = "flex gap-1.5"
 
         boutonModifier.addEventListener("click", function () {
 
@@ -90,8 +93,8 @@ function afficherLesPlantes() {
         })
 
         let boutonSupprimer = document.createElement("button")
-        boutonSupprimer.textContent = "🗑️ Supprimer"
-        boutonSupprimer.className = "w-full bg-red-700 text-white rounded-full py-2 mt-3 hover:bg-red-600"
+        boutonSupprimer.textContent = "Supprimer"
+        boutonSupprimer.className = "w-full bg-red-500 text-white rounded-lg py-2 mt-3 hover:bg-red-600"
 
         boutonSupprimer.addEventListener("click", function () {
 
@@ -110,6 +113,8 @@ function afficherLesPlantes() {
 
             }
 
+            alert("Est se que vous avez sure.   ")
+
             Quantitetotale.textContent = quantiteTotale
             valeurtotale.textContent = valeurTotale + " DH"
             console.log(plantes);
@@ -122,8 +127,9 @@ function afficherLesPlantes() {
         carte.appendChild(categorie)
         carte.appendChild(prix)
         carte.appendChild(quantite)
-        carte.appendChild(boutonModifier)
-        carte.appendChild(boutonSupprimer)
+        carte.appendChild(button_cart_container)
+        button_cart_container.appendChild(boutonModifier)
+        button_cart_container.appendChild(boutonSupprimer)
 
         listeDesPlantes.appendChild(carte)
     }
@@ -132,6 +138,8 @@ function afficherLesPlantes() {
 formulaire_plante_modifier.addEventListener("submit", function (event) {
 
     event.preventDefault();
+
+    let formulaireValide = true;
 
     // Chercher la plante à modifier
     let planteModifier = plantes.find(function (plante) {
@@ -202,7 +210,7 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
     }
 
     /* Vérifier si le formulaire est valide */
-    if (formulaireValide === false) {
+    if (!formulaireValide) {
         return;
     }
 
