@@ -76,6 +76,83 @@
             </div>
 
 
+            <!-- Formulaire d'ajout d'une plante -->
+            <div id="popupPlante" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4">
+                <form id="formulairePlante" novalidate class="bg-white p-6 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+                <h2 class="text-2xl font-bold text-green-950 mb-5">
+                    Ajouter une plante 🌱
+                </h2>
+
+               
+                <label for="nomPlante">Nom de la plante</label>
+                <input type="text" id="nomPlante" name="name" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurFormulaire" class="text-red-900 mb-3" aria-live="polite"></p>   
+                
+                    
+
+
+                <label for="nomScientifique">Nom scientifique</label>
+                <input type="text" id="nomScientifique" name="scientificName" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                     <p id="erreurScientifique" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+                <label for="categoriePlante">Catégorie</label>
+                <input type="text" id="categoriePlante" name="category" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurCategorie" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+                <label for="expositionPlante">Exposition</label>
+                <input type="text" id="expositionPlante" name="exposition" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurExposition" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+
+                <label for="arrosagePlante">Arrosage</label>
+                <input type="text" id="arrosagePlante" name="watering" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurArrosage" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+
+                <label for="quantitePlante">Quantité</label>
+                <input type="number" id="quantitePlante" name="quantity" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurquantite" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+
+                <label for="prixPlante">Prix (DH)</label>
+                <input type="number" id="prixPlante" name="price" min="1" required
+                    class="w-full border rounded-lg p-2 mb-3">
+                    <p id="erreurPrix" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+
+                <label for="imagePlante">URL de l'image</label>
+                <input type="text" id="imagePlante" name="image" required
+                    class="w-full border rounded-lg p-2 mb-5">
+                    <p id="erreurUrl" class="text-red-900 mb-3" aria-live="polite"></p>
+
+
+                <div class="flex gap-3">
+                    <button type="submit" class="bg-green-700 text-white p-3 rounded-xl flex-1">
+                        Ajouter
+                    </button>
+
+                    <button type="button" id="fermerPopup" class="bg-gray-200 p-3 rounded-xl flex-1">
+                        Annuler
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+
+
             <div>
                 <img src="images/FloraDesk Smart Nursery Greenhouse.png" alt="bienvenue sur FloraDesk" class="w-full h-86 object-cover rounded-l">
             </div>
@@ -98,6 +175,18 @@
                 </div>
             </section>
 
+
+            <section id="inventaire" class="mt-8">
+                
+                <h2 class="text-2xl font-bold text-green-950 mb-6">
+                    Inventaire des plantes 🌿
+                </h2>
+                
+
+                <div id="listeDesPlantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"> 
+
+                </div>
+            </section>
 
             <footer class=" p-4 text-center text-gray-500 mt-auto">
             © 2026 FloraDesk - Gestion de pépinière

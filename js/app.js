@@ -4,12 +4,83 @@ let quantiteTotale = 0
 
 let valeurTotale = 0
 
+
+
+
+function afficherLesPlantes() {
+    listeDesPlantes.innerHTML ="" 
+
+    for (let i = 0; i < plantes.length; i++) {
+        let carte = document.createElement("article")
+
+        carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden"
+
+        let image = document.createElement("img")  /*creer et configurer l image */
+        image.src = plantes[i].image
+        image.alt = plantes[i].name
+        image.className = "w-full h-48 object-cover rounded-xl"
+
+        let nom = document.createElement("h3")   
+        nom.textContent = plantes[i].name
+        nom.className = "font-bold text-gray-900 mt-3"
+
+        let categorie = document.createElement("p")     /*creer et affich la categorie */
+        categorie.textContent = "Categorie :" + plantes[i].category
+        categorie.className = "text-sm text-gray-500"
+
+        let prix = document.createElement("p") /*.... les prix */
+        prix.textContent = "Prix :" + plantes[i].price +"DH"
+        prix.className = "font-bold text-green-900 mt-2"
+
+        let quantite = document.createElement("p")/*.... la quantite */
+        quantite.textContent = "Quantite :" + plantes[i].quantity
+        quantite.className = "text-sm text-gray-500"
+
+    
+
+        
+        let boutonModifier = document.createElement("button")
+        boutonModifier.textContent = "✏️ Modifier"
+        boutonModifier.className = "w-full bg-green-800 text-white rounded-full py-2 mt-3 hover:bg-green-900"
+        boutonModifier.addEventListener("click" , function(){
+
+            let planteModifier = plantes.find(function(plante) {             /*find cherche dans le tableau plantes la plante qui possède le même identifiant que la plante de la carte. */
+                return plante.id === plante[i].id                
+            })
+            console.log(planteModifier);
+            
+        })
+
+
+
+
+        let boutonSupprimer = document.createElement("button")
+        boutonSupprimer.textContent = "🗑️ Supprimer"
+        boutonSupprimer.className = "w-full bg-red-700 text-white rounded-full py-2 mt-3 hover:bg-red-600"
+
+
+        /*ajouter les elemnts dans la carte */  
+        carte.appendChild(image)
+        carte.appendChild(nom)
+        carte.appendChild(categorie)
+        carte.appendChild(prix)
+        carte.appendChild(quantite)
+        carte.appendChild(boutonModifier)
+        carte.appendChild(boutonSupprimer)
+
+        listeDesPlantes.appendChild(carte)
+    }   
+}
+
+
+
 async function chargerPlantes() {
     try{
      const reponce = await fetch("./data/plants.json")
      const donnees = await reponce.json()
 
-     plantes= donnees.plants
+     plantes= donnees.plants.slice(0, 12)
+     afficherLesPlantes()
      nombreReferences.textContent = plantes.length
 
      for (let i = 0; i < plantes.length; i++) {
@@ -26,7 +97,9 @@ async function chargerPlantes() {
     }
      
 }
-chargerPlantes()
+
+
+
 
 
 const recherche_ville = document.getElementById("rechercheVille")
@@ -35,3 +108,167 @@ const ouvrirPopup = document.getElementById("ouvrirPopup")
 const nombreReferences = document.getElementById("nombreReferences")
 const Quantitetotale = document.getElementById("QuantiteTotale")
 const valeurtotale = document.getElementById("valeurTotale")
+const listeDesPlantes = document.getElementById("listeDesPlantes")
+const erreurFormulaire = document.getElementById("erreurFormulaire")
+const erreurScientifique = document.getElementById("erreurScientifique")
+const erreurCategorie = document.getElementById("erreurCategorie")
+const erreurExposition = document.getElementById("erreurExposition")
+const erreurArrosage = document.getElementById("erreurArrosage")
+const erreurquantite = document.getElementById("erreurquantite")
+const erreurPrix = document.getElementById("erreurPrix")
+const erreurUrl = document.getElementById("erreurUrl")
+
+
+
+
+
+const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
+const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
+const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
+const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
+const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
+const regexUrl = /^https?:\/\/.+/
+
+
+
+
+chargerPlantes()
+
+
+
+
+const popupPlante = document.getElementById("popupPlante")
+const formulairePlante = document.getElementById("formulairePlante")
+const nomPlante = document.getElementById("nomPlante")
+const nomScientifique = document.getElementById("nomScientifique")
+const categoriePlante = document.getElementById("categoriePlante")
+const expositionPlante = document.getElementById("expositionPlante")
+const arrosagePlante = document.getElementById("arrosagePlante")
+const quantitePlante = document.getElementById("quantitePlante")
+const prixPlante = document.getElementById("prixPlante")
+const imagePlante = document.getElementById("imagePlante")
+const fermerPopup = document.getElementById("fermerPopup")
+
+
+formulairePlante.addEventListener("submit" , function (event) {
+    event.preventDefault()
+
+    let formulaireValide =true
+    console.log("Le formulaire est envoyé")
+
+    if(!regexNom.test(nomPlante.value)){
+            erreurFormulaire.textContent = "le nom doit contenir uniquement des lettres"
+            formulaireValide = false
+        
+        } else {
+        erreurFormulaire.textContent = ""
+        }
+
+        
+          /*effacer message d erreur */
+
+
+        if(!regexScientifique.test(nomScientifique.value)){
+            erreurScientifique.textContent = "le nom Scientifique est inccorecte"
+            formulaireValide = false
+        }else {
+        erreurScientifique.textContent = ""
+        }
+        
+        
+
+
+        if(!regexCategorie.test(categoriePlante.value)){
+                erreurCategorie.textContent =  "la categorie de la plante est inccorecte"
+                formulaireValide = false
+            } else {
+        erreurCategorie.textContent = ""
+            }
+            
+
+
+
+            if(!regexExposition.test(expositionPlante.value)){
+                erreurExposition.textContent =  "l'exposition de la plante est inccorecte"
+                formulaireValide = false
+            } else {
+        erreurExposition.textContent = ""
+            }
+            
+
+
+            if(!regexArrosage.test(arrosagePlante.value)){
+                erreurArrosage.textContent =  "l' arrosage de la plante est inccorecte"
+                formulaireValide = false
+            } else {
+        erreurArrosage.textContent = ""
+            }
+            
+
+
+
+
+            if (quantitePlante.value <= 0 || quantitePlante.value === "") {
+                erreurquantite.textContent = "La quantité doit être supérieure à 0."
+                formulaireValide = false
+
+            } else {
+        erreurquantite.textContent = ""
+            }
+            
+
+
+
+
+            if (prixPlante.value <= 0 || prixPlante.value === "") {
+                 erreurPrix.textContent = "Le prix doit être supérieur à 0."
+
+                 formulaireValide = false
+
+            } else {
+        erreurPrix.textContent = ""
+            }
+            
+
+
+
+            if(!regexUrl.test(imagePlante.value)){
+                    erreurUrl.textContent = "Veuillez entrer une URL valide."
+                    formulaireValide = false
+                }else {
+        erreurUrl.textContent = ""
+                }
+
+                if (formulaireValide === false) {
+                    return
+    }
+      
+    
+    let nouvelId = "plt-" + Date.now()
+    let nouvellePlante = {
+        id: nouvelId,
+        name: nomPlante.value,
+        scientificName: nomScientifique.value,
+        category: categoriePlante.value,
+        exposition: expositionPlante.value,
+        watering: arrosagePlante.value,
+        quantity: Number(quantitePlante.value),
+        price: Number(prixPlante.value),
+        image: imagePlante.value
+    }
+
+    plantes.push(nouvellePlante)     /*ajouter ma nvl plante a la fin de tabl des plantes */
+    afficherLesPlantes()
+    formulairePlante.reset() /*vider le formulaire */
+})
+
+
+ouvrirPopup.addEventListener("click", function(){
+    popupPlante.classList.remove("hidden")
+    popupPlante.classList.add("flex")
+})
+
+fermerPopup.addEventListener("click", function(){
+    popupPlante.classList.add("hidden")
+    popupPlante.classList.remove("flex")
+})
