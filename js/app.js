@@ -141,6 +141,11 @@ function afficherLesPlantes() {
         return total +1
     } , 0)                  /*le compteur commance a 0 */
     nombreReferences.textContent = nombreDeReferences
+
+    let QuantiteTotale = plantes.reduce(function (total, plante) {
+        return total + 1
+    } , 0)
+    Quantitetotale.textContent = QuantiteTotale
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {
