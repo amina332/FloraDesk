@@ -136,6 +136,11 @@ function afficherLesPlantes() {
 
         listeDesPlantes.appendChild(carte)
     }
+
+    let nombreDeReferences = plantes.reduce(function(total , plante){       /*parcourir le tabl et calculer une seul resultat */
+        return total +1
+    } , 0)                  /*le compteur commance a 0 */
+    nombreReferences.textContent = nombreDeReferences
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {
