@@ -34,7 +34,7 @@ fermer_modifier_popup.addEventListener("click", function () {
 })
 
 function afficherLesPlantes() {
-    listeDesPlantes.innerHTML = ""
+    listeDesPlantes.innerHTML = ""   /*vider le contenue precedent */
 
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
@@ -100,7 +100,7 @@ function afficherLesPlantes() {
 
             let confirmation = confirm("Est se que vous avez sure?")
             if (confirmation === false) {
-                return                
+                return
             }
 
             plantes = plantes.filter(function (plante) {
@@ -117,7 +117,7 @@ function afficherLesPlantes() {
                 valeurTotale = valeurTotale + (plantes[j].quantity * plantes[j].price)
 
             }
-    
+
             Quantitetotale.textContent = quantiteTotale
             valeurtotale.textContent = valeurTotale + " DH"
             console.log(plantes);
