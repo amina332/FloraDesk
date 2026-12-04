@@ -54,13 +54,18 @@ function afficherLesPlantes() {
         categorie.textContent = "Categorie :" + plantes[i].category
         categorie.className = "text-sm text-gray-500"
 
+        carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden p-2.5"
+
+
         let prix = document.createElement("p") /*.... les prix */
         prix.textContent = "Prix :" + plantes[i].price + "DH"
         prix.className = "font-bold text-green-900 mt-2"
 
+        carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden p-2.5"
+
         let quantite = document.createElement("p")/*.... la quantite */
         quantite.textContent = "Quantite :" + plantes[i].quantity
-        quantite.className = "text-sm text-gray-500"
+        quantite.className = "text-sm text-gray-500 inline-block"
 
         let boutonModifier = document.createElement("button")
         boutonModifier.textContent = "Modifier"
@@ -109,7 +114,6 @@ function afficherLesPlantes() {
             afficherLesPlantes()
             nombreReferences.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
 
-
             quantiteTotale = 0
             valeurTotale = 0
             for (let j = 0; j < plantes.length; j++) {
@@ -130,12 +134,34 @@ function afficherLesPlantes() {
         carte.appendChild(categorie)
         carte.appendChild(prix)
         carte.appendChild(quantite)
+        if (plantes[i].quantity <= 5) {                 /*i est la position de la plante dans le tableau */
+            let badgeStock = document.createElement("span")   /*creer un elem html span */
+            badgeStock.textContent = "stock critique"
+            badgeStock.className ="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
+            carte.appendChild(badgeStock)
+            
+        }
         carte.appendChild(button_cart_container)
         button_cart_container.appendChild(boutonModifier)
         button_cart_container.appendChild(boutonSupprimer)
 
         listeDesPlantes.appendChild(carte)
     }
+
+    
+}
+
+function actualiserKPIs() {
+    
+    let nombreDeReferences = plantes.reduce(function(total , plante){       /*parcourir le tabl et calculer une seul resultat */
+        return total +1
+    } , 0)                  /*le compteur commance a 0 */
+    nombreReferences.textContent = nombreDeReferences
+
+    let QuantiteTotale = plantes.reduce(function (total, plante) {
+        return total + plante.quantity
+    } , 0)
+    Quantitetotale.textContent = QuantiteTotale
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {
