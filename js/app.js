@@ -114,7 +114,6 @@ function afficherLesPlantes() {
             afficherLesPlantes()
             nombreReferences.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
 
-
             quantiteTotale = 0
             valeurTotale = 0
             for (let j = 0; j < plantes.length; j++) {
@@ -149,13 +148,18 @@ function afficherLesPlantes() {
         listeDesPlantes.appendChild(carte)
     }
 
+    
+}
+
+function actualiserKPIs() {
+    
     let nombreDeReferences = plantes.reduce(function(total , plante){       /*parcourir le tabl et calculer une seul resultat */
         return total +1
     } , 0)                  /*le compteur commance a 0 */
     nombreReferences.textContent = nombreDeReferences
 
     let QuantiteTotale = plantes.reduce(function (total, plante) {
-        return total + 1
+        return total + plante.quantity
     } , 0)
     Quantitetotale.textContent = QuantiteTotale
 }
