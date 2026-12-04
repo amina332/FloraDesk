@@ -98,6 +98,11 @@ function afficherLesPlantes() {
 
         boutonSupprimer.addEventListener("click", function () {
 
+            let confirmation = confirm("Est se que vous avez sure?")
+            if (confirmation === false) {
+                return                
+            }
+
             plantes = plantes.filter(function (plante) {
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
@@ -112,9 +117,7 @@ function afficherLesPlantes() {
                 valeurTotale = valeurTotale + (plantes[j].quantity * plantes[j].price)
 
             }
-
-            alert("Est se que vous avez sure.   ")
-
+    
             Quantitetotale.textContent = quantiteTotale
             valeurtotale.textContent = valeurTotale + " DH"
             console.log(plantes);
@@ -139,7 +142,7 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
-    let formulaireValide = true;
+    let formulaireValide = true
 
     // Chercher la plante à modifier
     let planteModifier = plantes.find(function (plante) {
