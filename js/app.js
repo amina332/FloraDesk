@@ -36,6 +36,13 @@ const quantite_totale = document.getElementById("quantite_totale")
 const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
 
+const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
+const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
+const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
+const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
+const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
+const regexUrl = /^https?:\/\/.+/
+
 let plantes = []              /*recuperer plantes */
 
 let quantiteTotale = 0
@@ -90,7 +97,7 @@ function afficherLesPlantes(plantes) {
                 return plante.id === plantes[i].id
             })
 
-            idPlanteAModifier = planteModifier.id
+            idPlanteAModifier = planteModifier.id       /* idPlanteAModifier souvegarde la modification*/
 
             /*Remplir les champs avec les anciennes informations*/
             editNomPlante.value = planteModifier.name;
@@ -122,7 +129,7 @@ function afficherLesPlantes(plantes) {
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
             afficherLesPlantes(plantes)
-            nombreReferences.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
+            nombre_references.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
 
             quantiteTotale = 0
             valeurTotale = 0
@@ -299,13 +306,6 @@ fermer_modifier_popup.addEventListener("click", function () {
 
 formulairePlante.addEventListener("submit", function (event) {
     event.preventDefault()
-
-    const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
-    const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
-    const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
-    const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
-    const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
-    const regexUrl = /^https?:\/\/.+/
 
     let formulaireValide = true
     console.log("Le formulaire est envoyé")
