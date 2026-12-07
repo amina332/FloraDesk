@@ -74,6 +74,31 @@ async function afficherMeteo() {
         loaderMeteo.classList.add("hidden")
         return
     }
+    let villeTrouvee = donneesVille.results[0]
+
+    let latitude = villeTrouvee.latitude
+
+    let longitude = villeTrouvee.longitude
+
+    // Récupérer les données météo de la ville
+    let reponseMeteo = await fetch(
+        "https://api.open-meteo.com/v1/forecast?latitude=" +
+        latitude +
+        "&longitude=" +
+        longitude +
+        "&current=temperature_2m,precipitation,weather_code,wind_speed_10m&timezone=auto"
+    );
+
+    let donneesMeteo = await reponseMeteo.json()
+
+    let temperature = donneesMeteo.current.temperature_2m
+
+    let vent = donneesMeteo.current.wind_speed_10m
+
+    let precipitations = donneesMeteo.current.precipitation
+
+    let codeMeteo = donneesMeteo.current.weather_code
+
 
 }
 
