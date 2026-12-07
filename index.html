@@ -304,7 +304,6 @@
                         + Ajouter une plante
                     </button>
 
-                    <!-- Message -->
                     <p id="message" aria-live="polite" class="text-sm text-green-800"></p>
 
                 </div>
@@ -315,6 +314,15 @@
                         Inventaire des plantes 🌿
                     </h2>
 
+                    <!-- Message pendant le chargement -->
+                    <p id="loaderPlantes" class="hidden text-center">
+                        Chargement des plantes...
+                    </p>
+
+                    <!-- Message en cas d'erreur -->
+                    <p id="erreurChargementPlantes" class="hidden text-center text-red-500" role="alert">
+                        Impossible de charger les plantes. Vérifiez votre connexion.
+                    </p>
 
                     <div id="listeDesPlantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
