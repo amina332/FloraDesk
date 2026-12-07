@@ -193,6 +193,13 @@ function rechercherPlante() {
     afficherLesPlantes(plantesFiltrees);
 }
 
+// Détecter chaque changement dans le champ de recherche
+recherchePlante.addEventListener("input", function () {
+
+    rechercherPlante();
+
+});
+
 function actualiserKPIs(plantes) {
 
     let nombreReferences = plantes.reduce(function (total) {       /*parcourir le tabl et calculer une seul resultat */
