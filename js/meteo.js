@@ -1,0 +1,82 @@
+// Récupérer le champ de recherche et le bouton
+const rechercheVille = document.getElementById("rechercheVille")
+const chercherMeteo = document.getElementById("chercherMeteo")
+
+// Récupérer le chargement et le message d'erreur
+const loaderMeteo = document.getElementById("loaderMeteo")
+const erreurMeteo = document.getElementById("erreurMeteo")
+
+// Récupérer les éléments qui afficheront les résultats
+const resultatMeteo = document.getElementById("resultatMeteo")
+const nomVilleMeteo = document.getElementById("nomVilleMeteo")
+const descriptionMeteo = document.getElementById("descriptionMeteo")
+const temperatureMeteo = document.getElementById("temperatureMeteo")
+const ventMeteo = document.getElementById("ventMeteo")
+const precipitationsMeteo = document.getElementById("precipitationsMeteo")
+const conseilMeteo = document.getElementById("conseilMeteo")
+
+const WEATHER_CODES = {
+    0: { label: "Ciel dégagé", icon: "☀️" },
+    1: { label: "Plutôt dégagé", icon: "🌤️" },
+    2: { label: "Partiellement nuageux", icon: "⛅" },
+    3: { label: "Couvert", icon: "☁️" },
+    45: { label: "Brouillard", icon: "🌫️" },
+    48: { label: "Brouillard givrant", icon: "🌫️" },
+    51: { label: "Bruine légère", icon: "🌦️" },
+    53: { label: "Bruine", icon: "🌦️" },
+    55: { label: "Bruine forte", icon: "🌦️" },
+    56: { label: "Bruine verglaçante", icon: "🌧️" },
+    57: { label: "Bruine verglaçante", icon: "🌧️" },
+    61: { label: "Pluie légère", icon: "🌧️" },
+    63: { label: "Pluie", icon: "🌧️" },
+    65: { label: "Pluie forte", icon: "🌧️" },
+    66: { label: "Pluie verglaçante", icon: "🌧️" },
+    67: { label: "Pluie verglaçante", icon: "🌧️" },
+    71: { label: "Neige légère", icon: "🌨️" },
+    73: { label: "Neige", icon: "🌨️" },
+    75: { label: "Neige forte", icon: "❄️" },
+    77: { label: "Grains de neige", icon: "🌨️" },
+    80: { label: "Averses légères", icon: "🌦️" },
+    81: { label: "Averses", icon: "🌧️" },
+    82: { label: "Averses violentes", icon: "⛈️" },
+    85: { label: "Averses de neige", icon: "🌨️" },
+    86: { label: "Fortes averses de neige", icon: "❄️" },
+    95: { label: "Orage", icon: "⛈️" },
+    96: { label: "Orage avec grêle", icon: "⛈️" },
+    99: { label: "Orage avec forte grêle", icon: "⛈️" },
+}
+
+async function afficherMeteo() {
+    let ville = rechercheVille.value.trim()
+
+    if (ville === "") {
+        erreurMeteo.textContent = "veuillez saisir une ville"
+        erreurMeteo.classList.remove("hidden")
+
+        return
+    }
+
+    loaderMeteo.classList.remove("hidden");
+
+    erreurMeteo.classList.add("hidden");
+
+    let reponseVille = await fetch(
+        "https://geocoding-api.open-meteo.com/v1/search?name=" +
+        encodeURIComponent(ville) +
+        "&count=1&language=fr&format=json&countryCode=MA"
+    );
+
+    let donneesVille = await reponseVille.json()
+
+    if (!donneesVille.results || donneesVille.results.length === 0) {
+        erreurMeteo.textContent = "ville introuvable!"
+        erreurMeteo.classList.remove("hidden")
+        loaderMeteo.classList.add("hidden")
+        return
+    }
+
+}
+
+chercherMeteo.addEventListener("click", function () {
+    afficherMeteo();
+})
