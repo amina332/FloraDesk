@@ -48,10 +48,6 @@ const regexUrl = /^https?:\/\/.+/
 
 let plantes = []              /*recuperer plantes */
 
-let quantiteTotale = 0
-
-let valeurTotale = 0
-
 let idPlanteAModifier = null;
 
 function afficherLesPlantes(plantes) {
@@ -132,20 +128,6 @@ function afficherLesPlantes(plantes) {
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
             afficherLesPlantes(plantes)
-            nombre_references.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
-
-            quantiteTotale = 0
-            valeurTotale = 0
-            for (let j = 0; j < plantes.length; j++) {
-                quantiteTotale = quantiteTotale + plantes[j].quantity
-                valeurTotale = valeurTotale + (plantes[j].quantity * plantes[j].price)
-
-            }
-
-            quantite_totale.textContent = quantiteTotale
-            valeur_totale.textContent = valeurTotale + " DH"
-            console.log(plantes);
-
         })
 
         /*ajouter les elemnts dans la carte */
@@ -170,12 +152,6 @@ function afficherLesPlantes(plantes) {
     actualiserKPIs(plantes)
 }
 
-// Détecter chaque changement dans le champ de recherche
-recherchePlante.addEventListener("input", function () {
-
-    rechercherPlante();
-
-})
 
 function rechercherPlante() {
 
@@ -210,20 +186,6 @@ function filtrerParCategorie() {
     afficherLesPlantes(plantesFiltrees);
 }
 
-// Détecter le changement de catégorie
-filtreCategorie.addEventListener("change", function () {
-
-    filtrerParCategorie();
-
-})
-
-// Détecter chaque changement dans le champ de recherche
-recherchePlante.addEventListener("input", function () {
-
-    rechercherPlante();
-
-})
-
 // Créer la fonction pour trier les plantes
 function trierLesPlantes() {
 
@@ -246,6 +208,25 @@ function trierLesPlantes() {
         // Trier les plantes par ordre alphabétique inverse
         plantesTriees.sort(function (a, b) {
             return b.name.localeCompare(a.name);
+        })
+
+    }
+
+    else if (ordre === "prixCroissant") {
+
+        // Trier du prix le plus petit au plus grand
+        plantesTriees.sort(function (a, b) {
+            return a.price - b.price;
+        });
+
+    }
+
+    // Vérifier si l'utilisateur choisit le prix décroissant
+    else if (ordre === "prixDecroissant") {
+
+        // Trier du prix le plus grand au plus petit
+        plantesTriees.sort(function (a, b) {
+            return b.price - a.price;
         });
 
     }
@@ -253,27 +234,33 @@ function trierLesPlantes() {
     afficherLesPlantes(plantesTriees);
 }
 
+// Détecter le changement de catégorie
+filtreCategorie.addEventListener("change", function () {
+    appliquerFiltres()
+})
+
+// Détecter chaque changement dans le champ de recherche
+recherchePlante.addEventListener("input", function () {
+    appliquerFiltres()
+})
+
 trierPlantes.addEventListener("change", function () {
-
-    trierLesPlantes();
-
-});
+    appliquerFiltres()
+})
 
 function actualiserKPIs(plantes) {
 
-    let nombreReferences = plantes.reduce(function (total) {       /*parcourir le tabl et calculer une seul resultat */
-        return total + 1
-    }, 0)   /*le compteur commance a 0 */
-
-    nombre_references.textContent = nombreReferences
+    let quantiteTotale = 0   // remis à zéro à chaque appel
+    let valeurTotale = 0
 
     for (let i = 0; i < plantes.length; i++) {
         quantiteTotale += plantes[i].quantity
-        valeurTotale += (plantes[i].quantity * plantes[i].price)
+        valeurTotale += plantes[i].quantity * plantes[i].price
     }
 
+    nombre_references.textContent = plantes.length
     quantite_totale.textContent = quantiteTotale
-    valeur_totale.textContent = valeurTotale + "DH"
+    valeur_totale.textContent = valeurTotale + " DH"
 }
 
 async function chargerPlantes() {
@@ -281,13 +268,41 @@ async function chargerPlantes() {
         const response = await fetch("./data/plants.json")
         const donnees = await response.json()
 
-        plantes = donnees.plants.slice(0, 12)
+        plantes = donnees.plants.slice(0, 70)
 
         afficherLesPlantes(plantes)
     } catch (erreur) {
         console.log("Erreur lors du chargement des plantes", erreur);
     }
 
+}
+
+// Fonction pour rechercher filtrer et trier les plantes
+function appliquerFiltres() {
+
+    // Récupérer le texte recherché
+    let texteRecherche = recherchePlante.value.toLowerCase().trim();
+
+    // Récupérer la catégorie choisie
+    let categorieChoisie = filtreCategorie.value;
+
+    // Créer un tableau pour garder les plantes correspondantes
+    let plantesFiltrees = [];
+
+    // Parcourir toutes les plantes
+    for (let i = 0; i < plantes.length; i++) {
+
+        let nomCorrespond = plantes[i].name.toLowerCase().includes(texteRecherche) ||
+            plantes[i].scientificName.toLowerCase().includes(texteRecherche);
+
+        let categorieCorrespond = categorieChoisie === "" ||
+            plantes[i].category === categorieChoisie;
+
+            if (nomCorrespond && categorieCorrespond) {
+            plantesFiltrees.push(plantes[i]);
+        }
+    }
+    afficherLesPlantes(plantesFiltrees)
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {
