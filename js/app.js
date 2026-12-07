@@ -36,6 +36,7 @@ const quantite_totale = document.getElementById("quantite_totale")
 const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
 const recherchePlante = document.getElementById("recherchePlante")
+const filtreCategorie = document.getElementById("filtreCategorie")
 
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
@@ -192,6 +193,28 @@ function rechercherPlante() {
 
     afficherLesPlantes(plantesFiltrees);
 }
+
+function filtrerParCategorie() {
+
+    // Récupérer la catégorie sélectionnée
+    let categorieChoisie = filtreCategorie.value;
+
+    // Filtrer les plantes selon la catégorie choisie
+    let plantesFiltrees = plantes.filter(function (plante) {
+
+        return categorieChoisie === "" || plante.category === categorieChoisie;
+
+    });
+
+    afficherLesPlantes(plantesFiltrees);
+}
+
+// Détecter le changement de catégorie
+filtreCategorie.addEventListener("change", function () {
+
+    filtrerParCategorie();
+
+});
 
 // Détecter chaque changement dans le champ de recherche
 recherchePlante.addEventListener("input", function () {
