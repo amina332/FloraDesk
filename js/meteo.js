@@ -56,10 +56,12 @@ async function afficherMeteo() {
         return
     }
 
-    loaderMeteo.classList.remove("hidden");
+    loaderMeteo.classList.remove("hidden")
 
-    erreurMeteo.classList.add("hidden");
+    erreurMeteo.classList.add("hidden")
 
+
+    try{
     let reponseVille = await fetch(
         "https://geocoding-api.open-meteo.com/v1/search?name=" +
         encodeURIComponent(ville) +
@@ -71,7 +73,7 @@ async function afficherMeteo() {
     if (!donneesVille.results || donneesVille.results.length === 0) {
         erreurMeteo.textContent = "ville introuvable!"
         erreurMeteo.classList.remove("hidden")
-        loaderMeteo.classList.add("hidden")
+        
         return
     }
     let villeTrouvee = donneesVille.results[0]
@@ -129,8 +131,20 @@ async function afficherMeteo() {
 
     resultatMeteo.classList.add("flex")
 
-    loaderMeteo.classList.add("hidden")
-}
+
+
+} catch (erreur) {
+
+    // Afficher un message si la connexion échoue
+    erreurMeteo.textContent = "Impossible de récupérer les données météo. Vérifiez votre connexion Internet.";
+    erreurMeteo.classList.remove("hidden");
+
+} finally {
+
+    // Cacher le chargement dans tous les cas
+    loaderMeteo.classList.add("hidden");
+
+}}
 
 chercherMeteo.addEventListener("click", function () {
     afficherMeteo();
