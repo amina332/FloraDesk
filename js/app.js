@@ -1,11 +1,3 @@
-let plantes = []              /*recuperer plantes */
-
-let quantiteTotale = 0
-
-let valeurTotale = 0
-
-let idPlanteAModifier = null;
-
 const editNomPlante = document.getElementById("editNomPlante");
 const editNomScientifique = document.getElementById("editNomScientifique");
 const editCategoriePlante = document.getElementById("editCategoriePlante");
@@ -28,12 +20,38 @@ const formulaire_plante_modifier = document.getElementById("formulaire_plante_mo
 const fermer_modifier_popup = document.getElementById("fermer_modifier_popup");
 const modifierPlant = document.getElementById("modifier_plant");
 
-fermer_modifier_popup.addEventListener("click", function () {
-    popup_modifier_plante.classList.remove("flex")
-    popup_modifier_plante.classList.add("hidden")
-})
+const popup_ajouter_plante = document.getElementById("popup_ajouter_plante")
+const popup_modifier_plante = document.getElementById("popup_modifier_plante")
+const formulairePlante = document.getElementById("formulairePlante")
+const nomPlante = document.getElementById("nomPlante")
+const nomScientifique = document.getElementById("nomScientifique")
+const categoriePlante = document.getElementById("categoriePlante")
+const expositionPlante = document.getElementById("expositionPlante")
+const arrosagePlante = document.getElementById("arrosagePlante")
+const quantitePlante = document.getElementById("quantitePlante")
+const prixPlante = document.getElementById("prixPlante")
+const imagePlante = document.getElementById("imagePlante")
+const fermerPopup = document.getElementById("fermerPopup")
+const quantite_totale = document.getElementById("quantite_totale")
+const valeur_totale = document.getElementById("valeur_totale")
+const nombre_references = document.getElementById("nombre_references")
 
-function afficherLesPlantes() {
+const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
+const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
+const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
+const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
+const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
+const regexUrl = /^https?:\/\/.+/
+
+let plantes = []              /*recuperer plantes */
+
+let quantiteTotale = 0
+
+let valeurTotale = 0
+
+let idPlanteAModifier = null;
+
+function afficherLesPlantes(plantes) {
     listeDesPlantes.innerHTML = ""   /*vider le contenue precedent */
 
     for (let i = 0; i < plantes.length; i++) {
@@ -55,7 +73,6 @@ function afficherLesPlantes() {
         categorie.className = "text-sm text-gray-500"
 
         carte.className = "bg-white rounded-2xl shadow-sm overflow-hidden p-2.5"
-
 
         let prix = document.createElement("p") /*.... les prix */
         prix.textContent = "Prix :" + plantes[i].price + "DH"
@@ -80,7 +97,7 @@ function afficherLesPlantes() {
                 return plante.id === plantes[i].id
             })
 
-            idPlanteAModifier = planteModifier.id
+            idPlanteAModifier = planteModifier.id       /* idPlanteAModifier souvegarde la modification*/
 
             /*Remplir les champs avec les anciennes informations*/
             editNomPlante.value = planteModifier.name;
@@ -104,15 +121,15 @@ function afficherLesPlantes() {
         boutonSupprimer.addEventListener("click", function () {
 
             let confirmation = confirm("Est se que vous avez sure?")
-            if (confirmation === false) {
+            if (!confirmation) {
                 return
             }
 
             plantes = plantes.filter(function (plante) {
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
-            afficherLesPlantes()
-            nombreReferences.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
+            afficherLesPlantes(plantes)
+            nombre_references.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
 
             quantiteTotale = 0
             valeurTotale = 0
@@ -122,8 +139,8 @@ function afficherLesPlantes() {
 
             }
 
-            Quantitetotale.textContent = quantiteTotale
-            valeurtotale.textContent = valeurTotale + " DH"
+            quantite_totale.textContent = quantiteTotale
+            valeur_totale.textContent = valeurTotale + " DH"
             console.log(plantes);
 
         })
@@ -139,7 +156,6 @@ function afficherLesPlantes() {
             badgeStock.textContent = "stock critique"
             badgeStock.className ="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
             carte.appendChild(badgeStock)
-            
         }
         carte.appendChild(button_cart_container)
         button_cart_container.appendChild(boutonModifier)
@@ -148,24 +164,41 @@ function afficherLesPlantes() {
         listeDesPlantes.appendChild(carte)
     }
 
-    
+    actualiserKPIs(plantes)
 }
 
-function actualiserKPIs() {
+function actualiserKPIs(plantes) {
     
-    let nombreDeReferences = plantes.reduce(function(total , plante){       /*parcourir le tabl et calculer une seul resultat */
+    let nombreReferences = plantes.reduce(function(total){       /*parcourir le tabl et calculer une seul resultat */
         return total +1
-    } , 0)                  /*le compteur commance a 0 */
-    nombreReferences.textContent = nombreDeReferences
+    } , 0)   /*le compteur commance a 0 */
 
-    let QuantiteTotale = plantes.reduce(function (total, plante) {
-        return total + plante.quantity
-    } , 0)
-    Quantitetotale.textContent = QuantiteTotale
+    nombre_references.textContent = nombreReferences
+
+    for (let i = 0; i < plantes.length; i++) {
+        quantiteTotale += plantes[i].quantity
+        valeurTotale += (plantes[i].quantity * plantes[i].price)
+    }
+
+    quantite_totale.textContent = quantiteTotale
+    valeur_totale.textContent = valeurTotale + "DH"
+}
+
+async function chargerPlantes() {
+    try {
+        const response = await fetch("./data/plants.json")
+        const donnees = await response.json()
+
+        plantes = donnees.plants.slice(0, 12)
+        
+        afficherLesPlantes(plantes)
+    } catch (erreur) {
+        console.log("Erreur lors du chargement des plantes", erreur);
+    }
+
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {
-
     event.preventDefault();
 
     let formulaireValide = true
@@ -254,7 +287,7 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
     planteModifier.image = editImagePlante.value;
 
     // Actualiser les cartes
-    afficherLesPlantes();
+    afficherLesPlantes(plantes);
 
     // Fermer le popup
     popup_modifier_plante.classList.remove("flex");
@@ -266,70 +299,10 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
     console.log(plantes);
 });
 
-
-async function chargerPlantes() {
-    try {
-        const reponce = await fetch("./data/plants.json")
-        const donnees = await reponce.json()
-
-        plantes = donnees.plants.slice(0, 12)
-        afficherLesPlantes()
-        nombreReferences.textContent = plantes.length
-
-        for (let i = 0; i < plantes.length; i++) {
-            quantiteTotale = quantiteTotale + plantes[i].quantity
-            valeurTotale = valeurTotale + (plantes[i].quantity * plantes[i].price)
-
-
-        }
-        Quantitetotale.textContent = quantiteTotale
-        valeurtotale.textContent = valeurTotale + "DH"
-
-        console.log(plantes);
-    } catch (erreur) {
-        console.log("Erreur lors du chargement des plantes", erreur);
-
-    }
-
-}
-
-const recherche_ville = document.getElementById("rechercheVille")
-const recherchePlante = document.getElementById("recherchePlante")
-const ouvrirPopup = document.getElementById("ouvrirPopup")
-const nombreReferences = document.getElementById("nombreReferences")
-const Quantitetotale = document.getElementById("QuantiteTotale")
-const valeurtotale = document.getElementById("valeurTotale")
-const listeDesPlantes = document.getElementById("listeDesPlantes")
-const erreurFormulaire = document.getElementById("erreurFormulaire")
-const erreurScientifique = document.getElementById("erreurScientifique")
-const erreurCategorie = document.getElementById("erreurCategorie")
-const erreurExposition = document.getElementById("erreurExposition")
-const erreurArrosage = document.getElementById("erreurArrosage")
-const erreurquantite = document.getElementById("erreurquantite")
-const erreurPrix = document.getElementById("erreurPrix")
-const erreurUrl = document.getElementById("erreurUrl")
-
-const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
-const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
-const regexScientifique = /^[A-Za-zÀ-ÿ\s.]+$/
-const regexExposition = /^[A-Za-zÀ-ÿ\s]+$/
-const regexArrosage = /^[A-Za-zÀ-ÿ\s]+$/
-const regexUrl = /^https?:\/\/.+/
-
-chargerPlantes()
-
-const popup_ajouter_plante = document.getElementById("popup_ajouter_plante")
-const popup_modifier_plante = document.getElementById("popup_modifier_plante")
-const formulairePlante = document.getElementById("formulairePlante")
-const nomPlante = document.getElementById("nomPlante")
-const nomScientifique = document.getElementById("nomScientifique")
-const categoriePlante = document.getElementById("categoriePlante")
-const expositionPlante = document.getElementById("expositionPlante")
-const arrosagePlante = document.getElementById("arrosagePlante")
-const quantitePlante = document.getElementById("quantitePlante")
-const prixPlante = document.getElementById("prixPlante")
-const imagePlante = document.getElementById("imagePlante")
-const fermerPopup = document.getElementById("fermerPopup")
+fermer_modifier_popup.addEventListener("click", function () {
+    popup_modifier_plante.classList.remove("flex")
+    popup_modifier_plante.classList.add("hidden")
+})
 
 formulairePlante.addEventListener("submit", function (event) {
     event.preventDefault()
@@ -416,34 +389,14 @@ formulairePlante.addEventListener("submit", function (event) {
         image: imagePlante.value               /*recuperer l image */
     }
 
-    // if (idPlanteAModifier !== null) {
-
-    //     let planteAModifier = plantes.find(function (plante) {        /*trouver la plante modifier */
-    //         return plante.id === idPlanteAModifier
-    //     })
-
-    //     planteAModifier.name = nomPlante.value
-    //     planteAModifier.scientificName = nomScientifique.value
-    //     planteAModifier.category = categoriePlante.value
-    //     planteAModifier.exposition = expositionPlante.value
-    //     planteAModifier.watering = arrosagePlante.value
-    //     planteAModifier.quantity = Number(quantitePlante.value)
-    //     planteAModifier.price = Number(prixPlante.value)
-    //     planteAModifier.image = imagePlante.value
-
-    // } else {
-    //     plantes.push(nouvellePlante)
-    // }
-
     plantes.push(nouvellePlante)     /*ajouter ma nvl plante a la fin de tabl des plantes */
     console.log(nouvellePlante)
-    afficherLesPlantes()
+    afficherLesPlantes(plantes)
     formulairePlante.reset() /*vider le formulaire */
 
     popup_ajouter_plante.classList.remove("flex")
     popup_ajouter_plante.classList.add("hidden")
 })
-
 
 ouvrirPopup.addEventListener("click", function () {
     popup_ajouter_plante.classList.remove("hidden")
@@ -454,3 +407,5 @@ fermerPopup.addEventListener("click", function () {
     popup_ajouter_plante.classList.remove("flex")
     popup_ajouter_plante.classList.add("hidden")
 })
+
+chargerPlantes()
