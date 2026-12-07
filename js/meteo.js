@@ -110,5 +110,28 @@ async function afficherMeteo() {
 
     ventMeteo.textContent = vent + " km/h"
 
-   
+    precipitationsMeteo.textContent = precipitations + " mm"
+    if (precipitations > 0) {
+
+        conseilMeteo.textContent = "Il pleut, évitez d'arroser vos plantes."
+
+    } else if (temperature >= 30) {
+
+        conseilMeteo.textContent = "Il fait chaud, vérifiez l'humidité du sol."
+
+    } else {
+
+        conseilMeteo.textContent = "Vérifiez le sol avant d'arroser vos plantes."
+
+    }
+
+    resultatMeteo.classList.remove("hidden")
+
+    resultatMeteo.classList.add("flex")
+
+    loaderMeteo.classList.add("hidden")
+}
+
+chercherMeteo.addEventListener("click", function () {
+    afficherMeteo();
 })
