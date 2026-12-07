@@ -99,9 +99,16 @@ async function afficherMeteo() {
 
     let codeMeteo = donneesMeteo.current.weather_code
 
+    // Chercher la description correspondant au code météo
+    let meteo = WEATHER_CODES[codeMeteo]
 
-}
+    nomVilleMeteo.textContent = villeTrouvee.name
 
-chercherMeteo.addEventListener("click", function () {
-    afficherMeteo();
+    descriptionMeteo.textContent = meteo.label + " " + meteo.icon
+
+    temperatureMeteo.textContent = temperature + " °C"
+
+    ventMeteo.textContent = vent + " km/h"
+
+   
 })
