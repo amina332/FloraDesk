@@ -53,6 +53,22 @@ let idPlanteAModifier = null;
 function afficherLesPlantes(plantes) {
     listeDesPlantes.innerHTML = ""   /*vider le contenue precedent */
 
+    // Vérifier si aucune plante ne correspond à la recherche
+    if (plantes.length === 0) {
+
+        let messageVide = document.createElement("p");
+
+        messageVide.textContent = "Aucune plante trouvée 🌱";
+
+        // Ajouter le style
+        messageVide.className = "text-center text-gray-500 py-8"
+
+        // Ajouter le message dans la liste
+        listeDesPlantes.appendChild(messageVide)
+
+        return
+    }
+
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
 
