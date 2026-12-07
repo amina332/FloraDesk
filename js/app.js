@@ -37,6 +37,7 @@ const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
 const recherchePlante = document.getElementById("recherchePlante")
 const filtreCategorie = document.getElementById("filtreCategorie")
+const trierPlantes = document.getElementById("trierPlantes");
 
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
@@ -174,7 +175,7 @@ recherchePlante.addEventListener("input", function () {
 
     rechercherPlante();
 
-});
+})
 
 function rechercherPlante() {
 
@@ -189,7 +190,7 @@ function rechercherPlante() {
             // Vérifier si le nom scientifique contient le texte recherché
             plante.scientificName.toLowerCase().includes(texteRecherche);
 
-    });
+    })
 
     afficherLesPlantes(plantesFiltrees);
 }
@@ -214,12 +215,47 @@ filtreCategorie.addEventListener("change", function () {
 
     filtrerParCategorie();
 
-});
+})
 
 // Détecter chaque changement dans le champ de recherche
 recherchePlante.addEventListener("input", function () {
 
     rechercherPlante();
+
+})
+
+// Créer la fonction pour trier les plantes
+function trierLesPlantes() {
+
+    let ordre = trierPlantes.value;
+
+    // Copier le tableau des plantes
+    let plantesTriees = [...plantes];
+
+    if (ordre === "AZ") {
+
+        plantesTriees.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+
+    }
+
+    // Vérifier si l'utilisateur choisit Z-A
+    else if (ordre === "ZA") {
+
+        // Trier les plantes par ordre alphabétique inverse
+        plantesTriees.sort(function (a, b) {
+            return b.name.localeCompare(a.name);
+        });
+
+    }
+
+    afficherLesPlantes(plantesTriees);
+}
+
+trierPlantes.addEventListener("change", function () {
+
+    trierLesPlantes();
 
 });
 

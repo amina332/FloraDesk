@@ -89,6 +89,23 @@
                         </select>
                     </div>
 
+                    <!-- Trier les plantes par nom -->
+                    <div class="flex-1 w-full">
+
+                        <!-- Label du tri -->
+                        <label for="trierPlantes" class="block text-sm font-semibold text-green-900 mb-2">
+                            Trier par nom
+                        </label>
+
+                        <!-- Liste pour choisir l'ordre -->
+                        <select id="trierPlantes" class="w-full bg-white border border-green-200 rounded-xl px-4 py-3">
+
+                            <option value="">Ordre par défaut</option>
+                            <option value="AZ">Nom A-Z</option>
+                            <option value="ZA">Nom Z-A</option>
+
+                        </select>
+                    </div>
                     <!-- Bouton ajouter -->
                     <button id="ouvrirPopup"
                         class="w-full lg:w-auto whitespace-nowrap bg-green-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:bg-green-800 hover:shadow-lg active:scale-95 transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400">
