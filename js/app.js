@@ -192,7 +192,7 @@ function trierLesPlantes() {
     let ordre = trierPlantes.value;
 
     // Copier le tableau des plantes
-    let plantesTriees = [...plantes];
+    let plantesTriees = plantes;
 
     if (ordre === "AZ") {
 
@@ -245,7 +245,7 @@ recherchePlante.addEventListener("input", function () {
 })
 
 trierPlantes.addEventListener("change", function () {
-    appliquerFiltres()
+    trierLesPlantes()
 })
 
 function actualiserKPIs(plantes) {
