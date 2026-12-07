@@ -37,7 +37,9 @@ const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
 const recherchePlante = document.getElementById("recherchePlante")
 const filtreCategorie = document.getElementById("filtreCategorie")
-const trierPlantes = document.getElementById("trierPlantes");
+const trierPlantes = document.getElementById("trierPlantes")
+const loaderPlantes = document.getElementById("loaderPlantes")
+const erreurChargementPlantes = document.getElementById("erreurChargementPlantes")
 
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
@@ -289,17 +291,34 @@ function actualiserKPIs(plantes) {
 }
 
 async function chargerPlantes() {
+
+    loaderPlantes.classList.remove("hidden");
+    erreurChargementPlantes.classList.add("hidden");
+
     try {
-        const response = await fetch("./data/plants.json")
-        const donnees = await response.json()
 
-        plantes = donnees.plants.slice(0, 70)
+        const response = await fetch("./data/plants.json");
 
-        afficherLesPlantes(plantes)
+        if (!response.ok) {
+            throw new Error("Erreur de chargement JSON");
+        }
+        const donnees = await response.json();
+
+        plantes = donnees.plants.slice(0, 70);
+
+        afficherLesPlantes(plantes);
+
     } catch (erreur) {
-        console.log("Erreur lors du chargement des plantes", erreur);
-    }
 
+        erreurChargementPlantes.classList.remove("hidden");
+
+        console.log("Erreur lors du chargement des plantes", erreur);
+
+    } finally {
+
+        loaderPlantes.classList.add("hidden");
+
+    }
 }
 
 // Fonction pour rechercher filtrer et trier les plantes
