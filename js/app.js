@@ -35,6 +35,9 @@ const fermerPopup = document.getElementById("fermerPopup")
 const quantite_totale = document.getElementById("quantite_totale")
 const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
+const recherchePlante = document.getElementById("recherchePlante")
+const filtreCategorie = document.getElementById("filtreCategorie")
+const trierPlantes = document.getElementById("trierPlantes");
 
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
@@ -45,14 +48,26 @@ const regexUrl = /^https?:\/\/.+/
 
 let plantes = []              /*recuperer plantes */
 
-let quantiteTotale = 0
-
-let valeurTotale = 0
-
 let idPlanteAModifier = null;
 
 function afficherLesPlantes(plantes) {
     listeDesPlantes.innerHTML = ""   /*vider le contenue precedent */
+
+    // Vérifier si aucune plante ne correspond à la recherche
+    if (plantes.length === 0) {
+
+        let messageVide = document.createElement("p");
+
+        messageVide.textContent = "Aucune plante trouvée 🌱";
+
+        // Ajouter le style
+        messageVide.className = "text-center text-gray-500 py-8"
+
+        // Ajouter le message dans la liste
+        listeDesPlantes.appendChild(messageVide)
+
+        return
+    }
 
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
@@ -129,20 +144,6 @@ function afficherLesPlantes(plantes) {
                 return plante.id !== plantes[i].id   /*i recupere la position de plante dans tableau */
             })
             afficherLesPlantes(plantes)
-            nombre_references.textContent = plantes.length   /*pour qu on supp une carte le nombre de reference diminue */
-
-            quantiteTotale = 0
-            valeurTotale = 0
-            for (let j = 0; j < plantes.length; j++) {
-                quantiteTotale = quantiteTotale + plantes[j].quantity
-                valeurTotale = valeurTotale + (plantes[j].quantity * plantes[j].price)
-
-            }
-
-            quantite_totale.textContent = quantiteTotale
-            valeur_totale.textContent = valeurTotale + " DH"
-            console.log(plantes);
-
         })
 
         /*ajouter les elemnts dans la carte */
@@ -154,7 +155,7 @@ function afficherLesPlantes(plantes) {
         if (plantes[i].quantity <= 5) {                 /*i est la position de la plante dans le tableau */
             let badgeStock = document.createElement("span")   /*creer un elem html span */
             badgeStock.textContent = "stock critique"
-            badgeStock.className ="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
+            badgeStock.className = "bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
             carte.appendChild(badgeStock)
         }
         carte.appendChild(button_cart_container)
@@ -167,21 +168,124 @@ function afficherLesPlantes(plantes) {
     actualiserKPIs(plantes)
 }
 
-function actualiserKPIs(plantes) {
-    
-    let nombreReferences = plantes.reduce(function(total){       /*parcourir le tabl et calculer une seul resultat */
-        return total +1
-    } , 0)   /*le compteur commance a 0 */
 
-    nombre_references.textContent = nombreReferences
+function rechercherPlante() {
+
+    // Récupérer le texte saisi dans le champ de recherche
+    let texteRecherche = recherchePlante.value.toLowerCase().trim();
+
+    let plantesFiltrees = plantes.filter(function (plante) {
+
+        // Vérifier si le nom commun contient le texte recherché
+        return plante.name.toLowerCase().includes(texteRecherche) ||
+
+            // Vérifier si le nom scientifique contient le texte recherché
+            plante.scientificName.toLowerCase().includes(texteRecherche);
+
+    })
+
+    afficherLesPlantes(plantesFiltrees);
+}
+
+function filtrerParCategorie() {
+
+    // Récupérer la catégorie sélectionnée
+    let categorieChoisie = filtreCategorie.value;
+
+    // Filtrer les plantes selon la catégorie choisie
+    let plantesFiltrees = plantes.filter(function (plante) {
+
+        return categorieChoisie === "" || plante.category === categorieChoisie;
+
+    });
+
+    afficherLesPlantes(plantesFiltrees);
+}
+
+// Créer la fonction pour trier les plantes
+function trierLesPlantes() {
+
+    let ordre = trierPlantes.value;
+
+    // Copier le tableau des plantes
+    let plantesTriees = plantes;
+
+    if (ordre === "AZ") {
+
+        plantesTriees.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+
+    }
+
+    // Vérifier si l'utilisateur choisit Z-A
+    else if (ordre === "ZA") {
+
+        // Trier les plantes par ordre alphabétique inverse
+        plantesTriees.sort(function (a, b) {
+            return b.name.localeCompare(a.name);
+        })
+
+    }
+
+    else if (ordre === "prixCroissant") {
+
+        // Trier du prix le plus petit au plus grand
+        plantesTriees.sort(function (a, b) {
+            return a.price - b.price;
+        });
+
+    }
+
+    // Vérifier si l'utilisateur choisit le prix décroissant
+    else if (ordre === "prixDecroissant") {
+
+        // Trier du prix le plus grand au plus petit
+        plantesTriees.sort(function (a, b) {
+            return b.price - a.price;
+        });
+
+    }
+
+    // Trier les plantes par quantité
+    else if (ordre === "quantite") {
+
+        plantesTriees.sort(function (a, b) {
+            return a.quantity - b.quantity;
+        });
+
+    }
+
+    afficherLesPlantes(plantesTriees);
+}
+
+// Détecter le changement de catégorie
+filtreCategorie.addEventListener("change", function () {
+    appliquerFiltres()
+})
+
+// Détecter chaque changement dans le champ de recherche
+recherchePlante.addEventListener("input", function () {
+    appliquerFiltres()
+})
+
+trierPlantes.addEventListener("change", function () {
+    trierLesPlantes()
+})
+
+function actualiserKPIs(plantes) {
+
+    let quantiteTotale = 0   // remis à zéro à chaque appel
+    let valeurTotale = 0
 
     for (let i = 0; i < plantes.length; i++) {
         quantiteTotale += plantes[i].quantity
-        valeurTotale += (plantes[i].quantity * plantes[i].price)
+        valeurTotale += plantes[i].quantity * plantes[i].price
     }
 
+    nombre_references.textContent = plantes.length
     quantite_totale.textContent = quantiteTotale
-    valeur_totale.textContent = valeurTotale + "DH"
+    valeur_totale.textContent = valeurTotale + " DH"
 }
 
 async function chargerPlantes() {
@@ -189,13 +293,41 @@ async function chargerPlantes() {
         const response = await fetch("./data/plants.json")
         const donnees = await response.json()
 
-        plantes = donnees.plants.slice(0, 12)
-        
+        plantes = donnees.plants.slice(0, 70)
+
         afficherLesPlantes(plantes)
     } catch (erreur) {
         console.log("Erreur lors du chargement des plantes", erreur);
     }
 
+}
+
+// Fonction pour rechercher filtrer et trier les plantes
+function appliquerFiltres() {
+
+    // Récupérer le texte recherché
+    let texteRecherche = recherchePlante.value.toLowerCase().trim();
+
+    // Récupérer la catégorie choisie
+    let categorieChoisie = filtreCategorie.value;
+
+    // Créer un tableau pour garder les plantes correspondantes
+    let plantesFiltrees = [];
+
+    // Parcourir toutes les plantes
+    for (let i = 0; i < plantes.length; i++) {
+
+        let nomCorrespond = plantes[i].name.toLowerCase().includes(texteRecherche) ||
+            plantes[i].scientificName.toLowerCase().includes(texteRecherche);
+
+        let categorieCorrespond = categorieChoisie === "" ||
+            plantes[i].category === categorieChoisie;
+
+        if (nomCorrespond && categorieCorrespond) {
+            plantesFiltrees.push(plantes[i]);
+        }
+    }
+    afficherLesPlantes(plantesFiltrees)
 }
 
 formulaire_plante_modifier.addEventListener("submit", function (event) {

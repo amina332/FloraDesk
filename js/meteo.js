@@ -80,7 +80,7 @@ async function afficherMeteo() {
 
     let longitude = villeTrouvee.longitude
 
-    // Récupérer les données météo de la ville
+    // Recuperer les donnees météo de la ville
     let reponseMeteo = await fetch(
         "https://api.open-meteo.com/v1/forecast?latitude=" +
         latitude +
