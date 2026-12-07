@@ -231,6 +231,15 @@ function trierLesPlantes() {
 
     }
 
+    // Trier les plantes par quantité
+    else if (ordre === "quantite") {
+
+        plantesTriees.sort(function (a, b) {
+            return a.quantity - b.quantity;
+        });
+
+    }
+
     afficherLesPlantes(plantesTriees);
 }
 
@@ -298,7 +307,7 @@ function appliquerFiltres() {
         let categorieCorrespond = categorieChoisie === "" ||
             plantes[i].category === categorieChoisie;
 
-            if (nomCorrespond && categorieCorrespond) {
+        if (nomCorrespond && categorieCorrespond) {
             plantesFiltrees.push(plantes[i]);
         }
     }
