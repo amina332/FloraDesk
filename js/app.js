@@ -35,6 +35,7 @@ const fermerPopup = document.getElementById("fermerPopup")
 const quantite_totale = document.getElementById("quantite_totale")
 const valeur_totale = document.getElementById("valeur_totale")
 const nombre_references = document.getElementById("nombre_references")
+const recherchePlante = document.getElementById("recherchePlante")
 
 const regexNom = /^[A-Za-zÀ-ÿ\s]+$/
 const regexCategorie = /^[A-Za-zÀ-ÿ\s]+$/
@@ -154,7 +155,7 @@ function afficherLesPlantes(plantes) {
         if (plantes[i].quantity <= 5) {                 /*i est la position de la plante dans le tableau */
             let badgeStock = document.createElement("span")   /*creer un elem html span */
             badgeStock.textContent = "stock critique"
-            badgeStock.className ="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
+            badgeStock.className = "bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-bold inline-block ml-2"
             carte.appendChild(badgeStock)
         }
         carte.appendChild(button_cart_container)
@@ -167,11 +168,36 @@ function afficherLesPlantes(plantes) {
     actualiserKPIs(plantes)
 }
 
+// Détecter chaque changement dans le champ de recherche
+recherchePlante.addEventListener("input", function () {
+
+    rechercherPlante();
+
+});
+
+function rechercherPlante() {
+
+    // Récupérer le texte saisi dans le champ de recherche
+    let texteRecherche = recherchePlante.value.toLowerCase().trim();
+
+    let plantesFiltrees = plantes.filter(function (plante) {
+
+        // Vérifier si le nom commun contient le texte recherché
+        return plante.name.toLowerCase().includes(texteRecherche) ||
+
+            // Vérifier si le nom scientifique contient le texte recherché
+            plante.scientificName.toLowerCase().includes(texteRecherche);
+
+    });
+
+    afficherLesPlantes(plantesFiltrees);
+}
+
 function actualiserKPIs(plantes) {
-    
-    let nombreReferences = plantes.reduce(function(total){       /*parcourir le tabl et calculer une seul resultat */
-        return total +1
-    } , 0)   /*le compteur commance a 0 */
+
+    let nombreReferences = plantes.reduce(function (total) {       /*parcourir le tabl et calculer une seul resultat */
+        return total + 1
+    }, 0)   /*le compteur commance a 0 */
 
     nombre_references.textContent = nombreReferences
 
@@ -190,7 +216,7 @@ async function chargerPlantes() {
         const donnees = await response.json()
 
         plantes = donnees.plants.slice(0, 12)
-        
+
         afficherLesPlantes(plantes)
     } catch (erreur) {
         console.log("Erreur lors du chargement des plantes", erreur);
