@@ -1,24 +1,24 @@
-const editNomPlante = document.getElementById("editNomPlante");
-const editNomScientifique = document.getElementById("editNomScientifique");
-const editCategoriePlante = document.getElementById("editCategoriePlante");
-const editExpositionPlante = document.getElementById("editExpositionPlante");
-const editArrosagePlante = document.getElementById("editArrosagePlante");
-const editQuantitePlante = document.getElementById("editQuantitePlante");
-const editPrixPlante = document.getElementById("editPrixPlante");
-const editImagePlante = document.getElementById("editImagePlante");
+const editNomPlante = document.getElementById("editNomPlante")
+const editNomScientifique = document.getElementById("editNomScientifique")
+const editCategoriePlante = document.getElementById("editCategoriePlante")
+const editExpositionPlante = document.getElementById("editExpositionPlante")
+const editArrosagePlante = document.getElementById("editArrosagePlante")
+const editQuantitePlante = document.getElementById("editQuantitePlante")
+const editPrixPlante = document.getElementById("editPrixPlante")
+const editImagePlante = document.getElementById("editImagePlante")
 
-const editErreurFormulaire = document.getElementById("editErreurFormulaire");
-const editErreurScientifique = document.getElementById("editErreurScientifique");
-const editErreurCategorie = document.getElementById("editErreurCategorie");
-const editErreurExposition = document.getElementById("editErreurExposition");
-const editErreurArrosage = document.getElementById("editErreurArrosage");
-const editErreurQuantite = document.getElementById("editErreurQuantite");
-const editErreurPrix = document.getElementById("editErreurPrix");
-const editErreurUrl = document.getElementById("editErreurUrl");
+const editErreurFormulaire = document.getElementById("editErreurFormulaire")
+const editErreurScientifique = document.getElementById("editErreurScientifique")
+const editErreurCategorie = document.getElementById("editErreurCategorie")
+const editErreurExposition = document.getElementById("editErreurExposition")
+const editErreurArrosage = document.getElementById("editErreurArrosage")
+const editErreurQuantite = document.getElementById("editErreurQuantite")
+const editErreurPrix = document.getElementById("editErreurPrix")
+const editErreurUrl = document.getElementById("editErreurUrl")
 
-const formulaire_plante_modifier = document.getElementById("formulaire_plante_modifier");
-const fermer_modifier_popup = document.getElementById("fermer_modifier_popup");
-const modifierPlant = document.getElementById("modifier_plant");
+const formulaire_plante_modifier = document.getElementById("formulaire_plante_modifier")
+const fermer_modifier_popup = document.getElementById("fermer_modifier_popup")
+const modifierPlant = document.getElementById("modifier_plant")
 
 const popup_ajouter_plante = document.getElementById("popup_ajouter_plante")
 const popup_modifier_plante = document.getElementById("popup_modifier_plante")
@@ -70,7 +70,7 @@ function afficherLesPlantes(plantes) {
 
         return
     }
-
+/*la boucle qui creer une carte */
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
 
@@ -154,6 +154,7 @@ function afficherLesPlantes(plantes) {
         carte.appendChild(categorie)
         carte.appendChild(prix)
         carte.appendChild(quantite)
+        
         if (plantes[i].quantity <= 5) {                 /*i est la position de la plante dans le tableau */
             let badgeStock = document.createElement("span")   /*creer un elem html span */
             badgeStock.textContent = "stock critique"
@@ -360,66 +361,66 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
     });
 
     if (!regexNom.test(editNomPlante.value)) {
-        editErreurFormulaire.textContent = "Le nom doit contenir uniquement des lettres";
-        formulaireValide = false;
+        editErreurFormulaire.textContent = "Le nom doit contenir uniquement des lettres"
+        formulaireValide = false
     } else {
-        editErreurFormulaire.textContent = "";
+        editErreurFormulaire.textContent = ""
     }
 
     /* Validation du nom scientifique */
     if (!regexScientifique.test(editNomScientifique.value)) {
-        editErreurScientifique.textContent = "Le nom scientifique est incorrect";
-        formulaireValide = false;
+        editErreurScientifique.textContent = "Le nom scientifique est incorrect"
+        formulaireValide = false
     } else {
-        editErreurScientifique.textContent = "";
+        editErreurScientifique.textContent = ""
     }
 
     /* Validation de la catégorie */
     if (!regexCategorie.test(editCategoriePlante.value)) {
-        editErreurCategorie.textContent = "La catégorie de la plante est incorrecte";
-        formulaireValide = false;
+        editErreurCategorie.textContent = "La catégorie de la plante est incorrecte"
+        formulaireValide = false
     } else {
-        editErreurCategorie.textContent = "";
+        editErreurCategorie.textContent = ""
     }
 
     /* Validation de l'exposition */
     if (!regexExposition.test(editExpositionPlante.value)) {
-        editErreurExposition.textContent = "L'exposition de la plante est incorrecte";
-        formulaireValide = false;
+        editErreurExposition.textContent = "L'exposition de la plante est incorrecte"
+        formulaireValide = false
     } else {
-        editErreurExposition.textContent = "";
+        editErreurExposition.textContent = ""
     }
 
     /* Validation de l'arrosage */
     if (!regexArrosage.test(editArrosagePlante.value)) {
-        editErreurArrosage.textContent = "L'arrosage de la plante est incorrect";
-        formulaireValide = false;
+        editErreurArrosage.textContent = "L'arrosage de la plante est incorrect"
+        formulaireValide = false
     } else {
-        editErreurArrosage.textContent = "";
+        editErreurArrosage.textContent = ""
     }
 
     /* Validation de la quantité */
     if (editQuantitePlante.value <= 0 || editQuantitePlante.value === "") {
-        editErreurQuantite.textContent = "La quantité doit être supérieure à 0.";
-        formulaireValide = false;
+        editErreurQuantite.textContent = "La quantité doit être supérieure à 0."
+        formulaireValide = false
     } else {
-        editErreurQuantite.textContent = "";
+        editErreurQuantite.textContent = ""
     }
 
     /* Validation du prix */
     if (editPrixPlante.value <= 0 || editPrixPlante.value === "") {
-        editErreurPrix.textContent = "Le prix doit être supérieur à 0.";
-        formulaireValide = false;
+        editErreurPrix.textContent = "Le prix doit être supérieur à 0."
+        formulaireValide = false
     } else {
-        editErreurPrix.textContent = "";
+        editErreurPrix.textContent = ""
     }
 
     /* Validation de l'image */
     if (!regexUrl.test(editImagePlante.value)) {
-        editErreurUrl.textContent = "Veuillez entrer une URL valide.";
-        formulaireValide = false;
+        editErreurUrl.textContent = "Veuillez entrer une URL valide."
+        formulaireValide = false
     } else {
-        editErreurUrl.textContent = "";
+        editErreurUrl.textContent = ""
     }
 
     /* Vérifier si le formulaire est valide */
@@ -428,26 +429,26 @@ formulaire_plante_modifier.addEventListener("submit", function (event) {
     }
 
     // Modifier ses informations
-    planteModifier.name = editNomPlante.value;
-    planteModifier.scientificName = editNomScientifique.value;
-    planteModifier.category = editCategoriePlante.value;
-    planteModifier.exposition = editExpositionPlante.value;
-    planteModifier.watering = editArrosagePlante.value;
-    planteModifier.quantity = Number(editQuantitePlante.value);
-    planteModifier.price = Number(editPrixPlante.value);
-    planteModifier.image = editImagePlante.value;
+    planteModifier.name = editNomPlante.value
+    planteModifier.scientificName = editNomScientifique.value
+    planteModifier.category = editCategoriePlante.value
+    planteModifier.exposition = editExpositionPlante.value
+    planteModifier.watering = editArrosagePlante.value
+    planteModifier.quantity = Number(editQuantitePlante.value)
+    planteModifier.price = Number(editPrixPlante.value)
+    planteModifier.image = editImagePlante.value
 
     // Actualiser les cartes
-    afficherLesPlantes(plantes);
+    afficherLesPlantes(plantes)
 
     // Fermer le popup
-    popup_modifier_plante.classList.remove("flex");
-    popup_modifier_plante.classList.add("hidden");
+    popup_modifier_plante.classList.remove("flex")
+    popup_modifier_plante.classList.add("hidden")
 
     // Vider le formulaire
-    formulaire_plante_modifier.reset();
+    formulaire_plante_modifier.reset()
 
-    console.log(plantes);
+    console.log(plantes)
 });
 
 fermer_modifier_popup.addEventListener("click", function () {
