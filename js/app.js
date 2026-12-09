@@ -70,7 +70,7 @@ function afficherLesPlantes(plantes) {
 
         return
     }
-/*la boucle qui creer une carte */
+    /*la boucle qui creer une carte */
     for (let i = 0; i < plantes.length; i++) {
         let carte = document.createElement("article")
 
@@ -84,6 +84,10 @@ function afficherLesPlantes(plantes) {
         let nom = document.createElement("h3")
         nom.textContent = plantes[i].name
         nom.className = "font-bold text-gray-900 mt-3"
+
+        let nomScientifique = document.createElement("p")
+        nomScientifique.textContent = "nom scientifique :" + plantes[i].scientificName
+        nomScientifique.className = "text-sm text-gray-500 italic"
 
         let categorie = document.createElement("p")     /*creer et affich la categorie */
         categorie.textContent = "Categorie :" + plantes[i].category
@@ -154,7 +158,8 @@ function afficherLesPlantes(plantes) {
         carte.appendChild(categorie)
         carte.appendChild(prix)
         carte.appendChild(quantite)
-        
+        carte.appendChild(nomScientifique)
+
         if (plantes[i].quantity <= 5) {                 /*i est la position de la plante dans le tableau */
             let badgeStock = document.createElement("span")   /*creer un elem html span */
             badgeStock.textContent = "stock critique"
